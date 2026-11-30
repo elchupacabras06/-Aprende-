@@ -1,18 +1,82 @@
 ﻿@import "tailwindcss";
 
-:root {
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
   --background: #fffaf3;
   --foreground: #1f2937;
-  --brand: #f97316;
-  --brand-soft: #fff1e6;
-  --adult: #2563eb;
-  --child: #16a34a;
+  --surface: #ffffff;
+  --surface-soft: #fff7ed;
+  --surface-muted: #f8fafc;
+  --border: #fed7aa;
+  --text-muted: #4b5563;
+  --ring: #fed7aa;
+
+  --brand: #ea580c;
+  --brand-soft: #ffedd5;
+
+  --adult-bg: #eff6ff;
+  --adult-border: #bfdbfe;
+  --adult-strong: #2563eb;
+  --adult-text: #1e3a8a;
+
+  --child-bg: #f0fdf4;
+  --child-border: #bbf7d0;
+  --child-strong: #16a34a;
+  --child-text: #14532d;
 }
 
-/* La fuente se aplica directamente en body; no necesitamos @theme para esta etapa. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0b1220;
+  --foreground: #e5e7eb;
+  --surface: #111827;
+  --surface-soft: #172033;
+  --surface-muted: #1e293b;
+  --border: #334155;
+  --text-muted: #cbd5e1;
+  --ring: #475569;
+
+  --brand: #fb923c;
+  --brand-soft: #4a2a12;
+
+  --adult-bg: #172554;
+  --adult-border: #1e40af;
+  --adult-strong: #60a5fa;
+  --adult-text: #dbeafe;
+
+  --child-bg: #052e16;
+  --child-border: #166534;
+  --child-strong: #4ade80;
+  --child-text: #dcfce7;
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+/* Utilidades simples: evitamos @theme porque en esta versión genera warning con Turbopack. */
+.surface-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.hero-home {
+  background: linear-gradient(135deg, var(--brand-soft), var(--child-bg), var(--adult-bg));
+}
+
+.hero-adult {
+  background: linear-gradient(135deg, var(--adult-bg), var(--surface-soft));
+}
+
+.hero-child {
+  background: linear-gradient(135deg, var(--child-bg), var(--surface-soft));
 }
